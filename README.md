@@ -66,9 +66,16 @@ Currently this project contains the following:
 
 ## Building Your Own Docker
 
-The Dockerfile and docker_compose.yml provide a direct means to install and run the complete
-system inside a container, including an MQTT broker with a self-signed certificate Moxie's should
-be able to join.
+Docker Compose runs the server and the MQTT broker. At first start the broker generates a
+five-year self-signed certificate in its private `mqtt_tls` volume. It keeps that identity
+across deployments and renews it on a broker restart if less than 30 days remain. Do not
+copy or commit its private key. The dashboard certificate is separate.
+
+This fork's direct MQTT endpoint is `192.168.3.13:8883`. Keep the Hive setup hostname set to
+the broker address, not the dashboard URL. If deploying elsewhere, update `MQTT_TLS_SAN`
+in Compose (for example `IP:192.0.2.10` or `DNS:mqtt.example.com`) before provisioning the
+volume. The stock local pairing flow uses the firmware's custom endpoint mode without CA
+verification. The broker allows anonymous MQTT clients; keep port 8883 private to the LAN.
 
 1. Clone project
 2. Install docker

@@ -8,8 +8,11 @@ services:
     # image: openmoxie/openmoxie-mqtt:${OPENMOXIE_VERSION:-latest}
     ports:
       - "8883:8883"
+    environment:
+      MQTT_TLS_SAN: IP:192.168.3.13
     volumes:
       - ./local/work:/mosquitto/log
+      - mqtt_tls:/mosquitto/data
 
   server:
     build:
@@ -22,3 +25,6 @@ services:
       - ./local/work:/app/site/work
     depends_on:
       - mqtt
+
+volumes:
+  mqtt_tls:
